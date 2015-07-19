@@ -1,3 +1,16 @@
-Welcome to the dreamcatcher wiki!
+# dreamcatcher
+---
+dreamcatcher is a tool that extends the [knex-schemer and bookshelf-factory schema definition](https://github.com/bhoriuchi/bookshelf-factory/wiki/Define-Schema) format to produce a rest web service using [restify](http://mcavage.me/node-restify/) to perform CRUD operations
+on resources stored in a relational database. At its core, dreamcatcher uses bookshelf and knex to perform the actual database access, and bookshelf-factory to produce the models.
 
-Documentation is coming soon.
+[Change Log](https://github.com/bhoriuchi/dreamcatcher/wiki/Change-Log)
+
+# Usage
+---
+* Install
+* Define
+* Set-up & Require
+  * Server Options
+* Get Routes
+  * Authentication
+* Server
