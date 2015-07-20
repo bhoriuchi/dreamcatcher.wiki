@@ -7,8 +7,8 @@ on resources stored in a relational database. At its core, dreamcatcher uses boo
 
 # Usage
 ---
-* Install
-* Define
+* [Install](https://github.com/bhoriuchi/dreamcatcher/wiki/Install)
+* [Define](https://github.com/bhoriuchi/dreamcatcher/wiki/Define-Schema)
 * Set-up & Require
   * Server Options
 * Get Routes
