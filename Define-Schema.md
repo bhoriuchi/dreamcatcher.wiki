@@ -28,8 +28,12 @@ _rest: {
 ```
 
 ##### Example
+---
 In this example the survivor model will allow methods HEAD, GET, POST, PUT, and DELETE to anyone since there is no authentication function specified
 ```js
+var dream = require('dreamcatcher')(config);
+var type  = dream.schemer.constants.type;
+
 var schema = {
     survivor: {
         id: {type: type.integer, primary: true, increments: true, views: ['summary']},
@@ -44,6 +48,46 @@ var schema = {
                 POST: {},
                 PUT: {},
                 DELETE: {}
+            }
+        }
+    }
+};
+```
+
+##### Example
+---
+dreamcatcher provides an example authentication function for basic authentication. This function assumes that you have a table named user that has a username and password column and that the password has been hashed using [password-hash](https://github.com/davidwood/node-password-hash). See authentication functions for more specific details but at a high level the auth function takes the request object as its input and should return true or false depending on if the request was successfully authenticated
+
+```js
+var dream = require('dreamcatcher')(config);
+var type  = dream.schemer.constants.type;
+
+var schema = {
+    survivor: {
+        id: {type: type.integer, primary: true, increments: true, views: ['summary']},
+        name: {type: type.string, size: 200, views: ['summary']},
+        groups: {belongsToMany: 'group', views: ['summary']},
+        station_id: {type: type.integer},
+        station: {belongsTo: 'station', views: ['summary']},
+        _rest: {
+            methods: {
+                HEAD: {
+                    auth: function () {
+                        return true;
+                    }
+                },
+                GET: {
+                    auth: dream.auth.basic
+                },
+                POST: {
+                    auth: dream.auth.basic
+                },
+                PUT: {
+                    auth: dream.auth.basic
+                },
+                DELETE: {
+                    auth: dream.auth.basic
+                }
             }
         }
     }
