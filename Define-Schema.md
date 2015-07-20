@@ -9,7 +9,7 @@ In order for dreamcatcher to build routes for a model defined in **[KSDF](https:
 
 ---
 ##### _rest field format
-The **_rest** object should contain an object defined as follows
+The **_rest** field should contain an object defined as follows
 
 ```js
 ...
