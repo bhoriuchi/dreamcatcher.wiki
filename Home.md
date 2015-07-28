@@ -14,5 +14,5 @@ on resources stored in a relational database. At its core, dreamcatcher uses boo
 * Versioning
 * Get Routes
   * Authentication
-* Server
+* Run Server
 * Pagination
