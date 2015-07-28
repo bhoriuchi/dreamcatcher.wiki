@@ -5,7 +5,7 @@ There are a few options for requiring the dreamcatcher module. Essentially an in
 You can also specify restify server options in the rest field for the config you pass to dreamcatcher. rest.port will default to 8080 if not specified, and rest.server will default null.
 
 ---
-##### Example of Database config as an argument
+##### Example of Database config argument and rest options
 ```js
 // create a database connection config
 var config = {
