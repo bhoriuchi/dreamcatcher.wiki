@@ -233,17 +233,219 @@ rest: {
 
 
 
-  <!-- START  -->
+  <!-- START queryParser -->
   <tr>
-    <td colspan=2><b></b></td>
+    <td colspan=2><b>queryParser</b></td>
   </tr>
   <tr>
     <td>Description</td>
-    <td></td>
+    <td><a href="http://mcavage.me/node-restify/#bundled-plugins" target="_blank">restify</a> queryParser options</td>
   </tr>
   <tr>
     <td>Value</td>
-    <td><i></i></td>
+    <td><i>Object</i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+rest: {
+  queryParser: {
+    mapParams: false
+  }
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END queryParser -->
+
+
+  <!-- START dateParser -->
+  <tr>
+    <td colspan=2><b>dateParser</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td><a href="http://mcavage.me/node-restify/#bundled-plugins" target="_blank">restify</a> dateParser options for clock skew</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>Integer</i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+rest: {
+  dateParser: 60
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END dateParser -->
+
+  <!-- START bodyParser -->
+  <tr>
+    <td colspan=2><b>bodyParser</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td><a href="http://mcavage.me/node-restify/#bundled-plugins" target="_blank">restify</a> bodyParser options</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>Object</i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+rest: {
+  bodyParser: {
+    maxBodySize: 0,
+    mapParams: true,
+    mapFiles: false,
+    overrideParams: false,
+    multipartHandler: function(part) {
+        part.on('data', function(data) {
+          /* do something with the multipart data */
+        });
+    },
+    multipartFileHandler: function(part) {
+        part.on('data', function(data) {
+          /* do something with the multipart file data */
+        });
+    },
+    keepExtensions: false,
+    uploadDir: os.tmpdir(),
+    multiples: true
+ }
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END bodyParser -->
+
+
+
+  <!-- START cors -->
+  <tr>
+    <td colspan=2><b>cors</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>CORS configuration. An empty object will allow unrestricted cross-domain access</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>Object</i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+rest: {
+  cors: {
+    origins: ['https://foo.com', 'http://bar.com', 'http://baz.com:8081'],   // defaults to ['*']
+    credentials: true,                 // defaults to false
+    headers: ['x-foo']                 // sets expose-headers
+  }
+}
+</pre>
+or
+<pre>
+rest: {
+  cors: {}  // unrestricted access
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END cors -->
+
+
+
+  <!-- START throttle -->
+  <tr>
+    <td colspan=2><b>throttle</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>Limit connections</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>Object</i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+rest: {
+  throttle: {
+    burst: 100,
+    rate: 50,
+    ip: true,
+    overrides: {
+      '192.168.1.1': {
+        rate: 0,        // unlimited
+        burst: 0
+      }
+    }
+  }
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END throttle -->
+
+
+
+  <!-- START use -->
+  <tr>
+    <td colspan=2><b>use</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>Custom middleware</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>function[]</i></td>
   </tr>
   <tr>
     <td>Default</td>
@@ -256,140 +458,6 @@ rest: {
   <tr>
     <td colspan=2>&nbsp;</td>
   </tr>
-  <!-- END  -->
-
-
-
-  <!-- START  -->
-  <tr>
-    <td colspan=2><b></b></td>
-  </tr>
-  <tr>
-    <td>Description</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Value</td>
-    <td><i></i></td>
-  </tr>
-  <tr>
-    <td>Default</td>
-    <td>null</td>
-  </tr>
-  <tr>
-    <td>Example</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td colspan=2>&nbsp;</td>
-  </tr>
-  <!-- END  -->
-
-
-
-  <!-- START  -->
-  <tr>
-    <td colspan=2><b></b></td>
-  </tr>
-  <tr>
-    <td>Description</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Value</td>
-    <td><i></i></td>
-  </tr>
-  <tr>
-    <td>Default</td>
-    <td>null</td>
-  </tr>
-  <tr>
-    <td>Example</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td colspan=2>&nbsp;</td>
-  </tr>
-  <!-- END  -->
-
-
-
-  <!-- START  -->
-  <tr>
-    <td colspan=2><b></b></td>
-  </tr>
-  <tr>
-    <td>Description</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Value</td>
-    <td><i></i></td>
-  </tr>
-  <tr>
-    <td>Default</td>
-    <td>null</td>
-  </tr>
-  <tr>
-    <td>Example</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td colspan=2>&nbsp;</td>
-  </tr>
-  <!-- END  -->
-
-
-
-  <!-- START  -->
-  <tr>
-    <td colspan=2><b></b></td>
-  </tr>
-  <tr>
-    <td>Description</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Value</td>
-    <td><i></i></td>
-  </tr>
-  <tr>
-    <td>Default</td>
-    <td>null</td>
-  </tr>
-  <tr>
-    <td>Example</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td colspan=2>&nbsp;</td>
-  </tr>
-  <!-- END  -->
-
-
-  <!-- START  -->
-  <tr>
-    <td colspan=2><b></b></td>
-  </tr>
-  <tr>
-    <td>Description</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Value</td>
-    <td><i></i></td>
-  </tr>
-  <tr>
-    <td>Default</td>
-    <td>null</td>
-  </tr>
-  <tr>
-    <td>Example</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td colspan=2>&nbsp;</td>
-  </tr>
-  <!-- END  -->
+  <!-- END use -->
 
 </table>
