@@ -11,7 +11,7 @@ on resources stored in a relational database. At its core, dreamcatcher uses boo
 * [Define](https://github.com/bhoriuchi/dreamcatcher/wiki/Define-Schema)
 * [Set-up & Require](https://github.com/bhoriuchi/dreamcatcher/wiki/Set-Up-&-Require)
   * [REST Server Configuration](https://github.com/bhoriuchi/dreamcatcher/wiki/REST-Config)
-* Versioning
+* [Versioning](https://github.com/bhoriuchi/dreamcatcher/wiki/Versioning)
 * Get Routes
   * Authentication
 * Run Server
