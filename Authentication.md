@@ -1,6 +1,6 @@
 # Authentication
 ---
-Authentication is a requirement for most web services, and there are many ways to provide it. In order to provide granular control of your API's, dreamcatcher allows you to provide your own authentication functions and apply them to each method of each endpoint. Authentication functions can be as simple as a boolean value, or incredibly complex. The request object is passed as the only parameter to the authentication function
+Authentication is a requirement for most web services, and there are many ways to provide it. In order to provide granular control of your API's, dreamcatcher allows you to provide your own authentication functions and apply them to each method of each endpoint. Authentication functions can be as simple as a boolean value, or incredibly complex. The request object is passed as the only parameter to the authentication function. Authentication functions should return **true** if the request has been authenticated, **false** otherwise 
 
 <br>
 
@@ -42,5 +42,40 @@ var schema = {
             }
         }
     }
+};
+```
+
+##### Example of an authentication function
+```js
+var basicAuth = function(req) {
+
+  var username, password;
+
+  // check that all the basic properties exist and have valid values
+  if (req.hasOwnProperty('authorization') &&
+    req.authorization.hasOwnProperty('scheme') &&
+    req.authorization.scheme === 'Basic' &&
+    req.authorization.hasOwnProperty('basic') &&
+    req.authorization.basic.hasOwnProperty('username') &&
+    req.authorization.basic.hasOwnProperty('password') &&
+    req.authorization.basic.username !== null &&
+    req.authorization.basic.username !== '' &&
+    req.authorization.basic.password !== null &&
+    req.authorization.basic.password !== '') {
+			
+    var basic = req.authorization.basic;
+		
+    return knex('user').where('username', basic.username).then(function(results) {
+      if (results.length > 0 && results[0].hasOwnProperty('password')) {
+        return passwordHash.verify(basic.password, results[0].password);
+      }
+      return false;
+    });
+  }
+  else {
+    return new Promise(function(resolve) {
+      resolve(false);
+    });
+  }
 };
 ```
