@@ -192,6 +192,47 @@ rest: {
 
 
 
+  <!-- START server -->
+  <tr>
+    <td colspan=2><b>server</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>Server configuration that will be passed to restify's <a href="http://mcavage.me/node-restify/#creating-a-server" target="_blank">createServer</a> method</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>Object</i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>{}</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+rest: {
+  server: {
+    version: '0.1.0',
+    name: 'MyRESTWebService',
+    formatters: {
+      'application/json+custom': function(req, res, body) {
+        return JSON.stringify(body);
+      }
+    }
+  }
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END server -->
+
+
+
   <!-- START  -->
   <tr>
     <td colspan=2><b></b></td>
@@ -217,5 +258,138 @@ rest: {
   </tr>
   <!-- END  -->
 
+
+
+  <!-- START  -->
+  <tr>
+    <td colspan=2><b></b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i></i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END  -->
+
+
+
+  <!-- START  -->
+  <tr>
+    <td colspan=2><b></b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i></i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END  -->
+
+
+
+  <!-- START  -->
+  <tr>
+    <td colspan=2><b></b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i></i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END  -->
+
+
+
+  <!-- START  -->
+  <tr>
+    <td colspan=2><b></b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i></i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END  -->
+
+
+  <!-- START  -->
+  <tr>
+    <td colspan=2><b></b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i></i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END  -->
 
 </table>
