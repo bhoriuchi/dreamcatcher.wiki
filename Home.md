@@ -14,6 +14,6 @@ on resources stored in a relational database. At its core, dreamcatcher uses boo
 * [Versioning](https://github.com/bhoriuchi/dreamcatcher/wiki/Versioning)
 * [Get Routes](https://github.com/bhoriuchi/dreamcatcher/wiki/Routes)
   * [Authentication](https://github.com/bhoriuchi/dreamcatcher/wiki/Authentication)
-  * Custom Routes
+  * [Custom Routes](https://github.com/bhoriuchi/dreamcatcher/wiki/Custom-Routes)
 * Run Server
 * Pagination
