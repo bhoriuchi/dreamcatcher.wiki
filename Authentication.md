@@ -1,6 +1,8 @@
 # Authentication
 ---
-Authentication is a requirement for most web services, and there are many ways to provide it. In order to provide granular control of your API's, dreamcatcher allows you to provide your own authentication functions and apply them to each method of each endpoint. Authentication functions can be as simple as a boolean value, or incredibly complex. The request object is passed as the only parameter to the authentication function. Authentication functions should return **true** if the request has been authenticated, **false** otherwise 
+Authentication is a requirement for most web services, and there are many ways to provide it. In order to provide granular control of your API's, dreamcatcher allows you to provide your own authentication functions and apply them to each method of each endpoint. Authentication functions can be as simple as a boolean value, or incredibly complex. The request object is passed as the only parameter to the authentication function. Authentication functions should return **true** if the request has been authenticated, **false** otherwise
+
+A basic authentication function has been included and requires a table named "user" with fields named "username" and "password". The password field must have a hashed password using [password-hash](https://github.com/davidwood/node-password-hash)
 
 <br>
 
