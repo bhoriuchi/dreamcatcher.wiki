@@ -99,17 +99,17 @@ rest: {
   <!-- END versions -->
 
 
-  <!-- START  -->
+  <!-- START paginate -->
   <tr>
-    <td colspan=2><b></b></td>
+    <td colspan=2><b>paginate</b></td>
   </tr>
   <tr>
     <td>Description</td>
-    <td></td>
+    <td>A custom pagination configuration that conforms to bookshelf-pagemaker</td>
   </tr>
   <tr>
     <td>Value</td>
-    <td><i></i></td>
+    <td><i>Object</i></td>
   </tr>
   <tr>
     <td>Default</td>
@@ -117,66 +117,78 @@ rest: {
   </tr>
   <tr>
     <td>Example</td>
-    <td></td>
+    <td>Reference bookshelf-pagemaker documentation</td>
   </tr>
   <tr>
     <td colspan=2>&nbsp;</td>
   </tr>
-  <!-- END  -->
+  <!-- END paginate -->
 
 
 
-  <!-- START  -->
+  <!-- START postUpdate -->
   <tr>
-    <td colspan=2><b></b></td>
+    <td colspan=2><b>postUpdate</b></td>
   </tr>
   <tr>
     <td>Description</td>
-    <td></td>
+    <td>Allows the POST method to update existing resources</td>
   </tr>
   <tr>
     <td>Value</td>
-    <td><i></i></td>
+    <td><i>Boolean</i></td>
   </tr>
   <tr>
     <td>Default</td>
-    <td>null</td>
+    <td>false</td>
   </tr>
   <tr>
     <td>Example</td>
-    <td></td>
+    <td>
+<pre>
+rest: {
+  postUpdate: true
+}
+</pre>
+    </td>
   </tr>
   <tr>
     <td colspan=2>&nbsp;</td>
   </tr>
-  <!-- END  -->
+  <!-- END postUpdate -->
 
 
 
-  <!-- START  -->
+  <!-- START pluralize -->
   <tr>
-    <td colspan=2><b></b></td>
+    <td colspan=2><b>pluralize</b></td>
   </tr>
   <tr>
     <td>Description</td>
-    <td></td>
+    <td>Appends an 's' to the model name in the resource path. This is useful when defining models with singular names</td>
   </tr>
   <tr>
     <td>Value</td>
-    <td><i></i></td>
+    <td><i>Boolean</i></td>
   </tr>
   <tr>
     <td>Default</td>
-    <td>null</td>
+    <td>true</td>
   </tr>
   <tr>
     <td>Example</td>
-    <td></td>
+    <td>
+<pre>
+rest: {
+  pluralize: false
+}
+</pre>
+    </td>
   </tr>
   <tr>
     <td colspan=2>&nbsp;</td>
   </tr>
-  <!-- END  -->
+  <!-- END pluralize -->
 
 
 
