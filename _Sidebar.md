@@ -1,3 +1,5 @@
+* [Home](https://github.com/bhoriuchi/dreamcatcher/wiki)
+* [Change Log](https://github.com/bhoriuchi/dreamcatcher/wiki/Change-Log)
 * [Install](https://github.com/bhoriuchi/dreamcatcher/wiki/Install)
 * [Define](https://github.com/bhoriuchi/dreamcatcher/wiki/Define-Schema)
 * [Set-up & Require](https://github.com/bhoriuchi/dreamcatcher/wiki/Set-Up-&-Require)
