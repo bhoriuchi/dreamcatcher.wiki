@@ -4,6 +4,9 @@ Authentication is a requirement for most web services, and there are many ways t
 
 A basic authentication function has been included and requires a table named "user" with fields named "username" and "password". The password field must have a hashed password using [password-hash](https://github.com/davidwood/node-password-hash)
 
+A whitelist authentication function has also been included and requires a table named "whitelist" with a field named "ipAddress". Optionally the fields "route" and "method" can be added to allow selective access to resources
+
+
 <br>
 
 ##### Example of authentication definitions in the schema
