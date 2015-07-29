@@ -14,6 +14,9 @@ The **_rest** field should contain an object defined as follows. The method name
 ```js
 ...
 _rest: {
+    service: {
+        path: <optional service path to add>
+    },
     methods: {
         <Method>: {
             auth: <optional authentication function>,
@@ -214,3 +217,43 @@ var schema = {
     }
 };
 ```
+
+##### Service Parameters
+---
+In order to define multiple services through a single dreamcatcher server, the service parameter can be used to specify options or group endpoints into multiple services
+
+<table>
+
+  <!-- START path -->
+  <tr>
+    <td colspan=2><b>path</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>A path to add into the route after the base path and before the resource path</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>String</i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+// creates  the route http://<servername>/<basePath>/resources/<resourceName>
+service: {
+  path: 'resources'
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END path -->
+
+</table>
