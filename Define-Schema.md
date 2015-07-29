@@ -226,7 +226,7 @@ In order to define multiple services through a single dreamcatcher server, the s
 
   <!-- START path -->
   <tr>
-    <td colspan=2><b>path</b></td>
+    <td colspan=2><b>path</b> <i>(available in versions 0.1.2+)</i></td>
   </tr>
   <tr>
     <td>Description</td>
