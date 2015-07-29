@@ -129,7 +129,6 @@ module.exports = {
 ```
 
 ##### Request
-##### Example
 ```bash
 $ curl -s -H 'accept-pagination: paginate' 127.0.0.1:8080/api/survivors | json
 ```
