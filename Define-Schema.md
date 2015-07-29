@@ -244,7 +244,7 @@ In order to define multiple services through a single dreamcatcher server, the s
     <td>Example</td>
     <td>
 <pre>
-// creates  the route http://<servername>/<basePath>/resources/<resourceName>
+// creates  the route http://servername/basePath/resources/resourceName
 service: {
   path: 'resources'
 }
