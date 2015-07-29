@@ -29,6 +29,125 @@ _rest: {
 ...
 ```
 
+##### Method Parameters
+---
+The following options are available for each method
+
+<table>
+
+  <!-- START auth -->
+  <tr>
+    <td colspan=2><b>auth</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>Authentication function to use. The value can also be a boolean. If not specified, access will be allowed to any request. The authentication function must return true or false or a Promise that resolves to true or false</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>function</i> or <i>boolean</i></td>
+  </tr>
+  <tr>
+    <td>Parameters</td>
+    <td>
+      <table>
+        <tr>
+          <td>Parameter</td>
+          <td>Description</td>
+        </tr>
+        <tr>
+          <td>req</td>
+          <td>The request object</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+GET: {
+  auth: false
+}
+</pre>
+
+or
+
+<pre>
+GET: {
+  auth: function(req) {
+    // custom auth code
+    return authenticated;  // boolean value
+  }
+}
+</pre>
+
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END auth -->
+
+
+
+  <!-- START handler -->
+  <tr>
+    <td colspan=2><b>handler</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>A custom handler function to use instead of the system generated one. The function will still use the optionally provided authentication function to restrict access</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>function</i></td>
+  </tr>
+  <tr>
+    <td>Parameters</td>
+    <td>
+      <table>
+        <tr>
+          <td>Parameter</td>
+          <td>Description</td>
+        </tr>
+        <tr>
+          <td>req</td>
+          <td>The request object</td>
+        </tr>
+        <tr>
+          <td>res</td>
+          <td>The result object</td>
+        </tr>
+        <tr>
+          <td>next</td>
+          <td>The next function</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+GET: {
+  handler: function(req, res, next) {
+    res.send({"message": "this is an example of overriding the handler"});
+    next();
+  }
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END handler -->
+
+
+
+</table>
+
 ##### Example
 ---
 In this example the survivor model will allow methods HEAD, GET, POST, PUT, and DELETE to anyone since there is no authentication function specified
