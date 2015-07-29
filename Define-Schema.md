@@ -14,6 +14,7 @@ The **_rest** field should contain an object defined as follows. The method name
 ```js
 ...
 _rest: {
+    pluralize: <optional boolean to override global pluralize setting>,
     service: {
         path: <optional service path to add>
     },
