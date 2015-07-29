@@ -8,5 +8,6 @@
 * [Get Routes](https://github.com/bhoriuchi/dreamcatcher/wiki/Routes)
   * [Authentication](https://github.com/bhoriuchi/dreamcatcher/wiki/Authentication)
   * [Custom Routes](https://github.com/bhoriuchi/dreamcatcher/wiki/Custom-Routes)
-* Run Server
-* Pagination
+* [Run Server](https://github.com/bhoriuchi/dreamcatcher/wiki/Run-Server)
+* [Pagination](https://github.com/bhoriuchi/dreamcatcher/wiki/Pagination)
+* [Action Endpoints](https://github.com/bhoriuchi/dreamcatcher/wiki/Action-Endpoints)
