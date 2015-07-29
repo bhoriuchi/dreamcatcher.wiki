@@ -165,7 +165,7 @@ rest: {
   </tr>
   <tr>
     <td>Description</td>
-    <td>Appends an 's' to the model name in the resource path. This is useful when defining models with singular names</td>
+    <td>Appends an 's' to the model name in the resource path. This is useful when defining models with singular names. This can be overridden per endpoint using the pluralize field in the _rest field of the schema object</td>
   </tr>
   <tr>
     <td>Value</td>
@@ -389,6 +389,41 @@ rest: {
     <td colspan=2>&nbsp;</td>
   </tr>
   <!-- END cors -->
+
+
+
+
+  <!-- START corsHeaders -->
+  <tr>
+    <td colspan=2><b>corsHeaders</b></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>Headers to allow when enabling CORS. By default "authorization" and "accept-pagination" are allowed in addition to the standard headers allowed by restify</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td><i>String[]</i></td>
+  </tr>
+  <tr>
+    <td>Default</td>
+    <td>null</td>
+  </tr>
+  <tr>
+    <td>Example</td>
+    <td>
+<pre>
+rest: {
+  corsHeaders: ['x-foo-header', 'accept-foo']
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td colspan=2>&nbsp;</td>
+  </tr>
+  <!-- END corsHeaders -->
+
 
 
 
