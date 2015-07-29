@@ -128,4 +128,21 @@ module.exports = {
 };
 ```
 
+##### Request
+##### Example
+```bash
+$ curl -s -H 'accept-pagination: paginate' 127.0.0.1:8080/api/survivors | json
+```
+or
+
+```js
+"ajax": {
+  "url": "http://127.0.0.1:8080/api/survivors",
+  "type": "GET",
+  "headers": {
+    "Accept": "application/json",
+    "Accept-Pagination": "paginate"
+  }
+}
+```
 
