@@ -6,7 +6,8 @@
   * Added a pluralize override on each model so that if you create an endpoint that is not a resource, you can remove the appended s from the path while still pluralizing your resources
   * change pagination from being an additional string appended to the accept header to using an accept-pagination header
   * added the corsHeader option in the rest config to allow additional headers when using CORS which normally locks down the allowed headers
-
+  * added a whitelist authentication function
+  * published version **0.1.2** to npm
 * **07/28/2015**
   * Added pagination support using bookshelf-pagemaker
   * Added API versioning support via Accept-Version header as documented in restify.js
