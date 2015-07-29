@@ -93,7 +93,7 @@ GET: {
 
   <!-- START handler -->
   <tr>
-    <td colspan=2><b>handler</b></td>
+    <td colspan=2><b>handler</b> <i>(available in versions 0.1.2+)</i></td>
   </tr>
   <tr>
     <td>Description</td>
