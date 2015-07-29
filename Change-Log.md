@@ -1,6 +1,8 @@
 # Change Log
 ***
-
+* **07/28/2015**
+  * Added handler override for each method
+  * Added service path option
 * **07/28/2015**
   * Added pagination support using bookshelf-pagemaker
   * Added API versioning support via Accept-Version header as documented in restify.js
