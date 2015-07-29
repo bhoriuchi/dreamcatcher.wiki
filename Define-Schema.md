@@ -5,21 +5,23 @@ dreamcatcher extends the [knex-schemer schema definition format](https://github.
 ---
 ##### REST Extension
 ---
-In order for dreamcatcher to build routes for a model defined in **[KSDF](https://github.com/bhoriuchi/knex-schemer/wiki/Schema-Definition)**, a "**_rest**" field needs to be added to the definition. This field contains the allowed methods for the model along with authentication options
+In order for dreamcatcher to build routes for a model defined in **[KSDF](https://github.com/bhoriuchi/knex-schemer/wiki/Schema-Definition)**, a "**_rest**" field needs to be added to the definition. This field contains the allowed methods for the model along with options for handling that method
 
 ---
 ##### _rest field format
-The **_rest** field should contain an object defined as follows
+The **_rest** field should contain an object defined as follows. The method name is the only required value and can contain an empty object
 
 ```js
 ...
 _rest: {
     methods: {
         <Method>: {
-            auth: <optional authentication function>
+            auth: <optional authentication function>,
+            handler: <optional custom handler>
         },
         <Method>: {
-            auth: <optional authentication function>
+            auth: <optional authentication function>,
+            ...
         }
         ...
     }
