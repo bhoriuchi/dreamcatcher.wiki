@@ -51,8 +51,6 @@ var schema = {
 ```js
 var basicAuth = function(req) {
 
-  var username, password;
-
   // check that all the basic properties exist and have valid values
   if (req.hasOwnProperty('authorization') &&
     req.authorization.hasOwnProperty('scheme') &&
