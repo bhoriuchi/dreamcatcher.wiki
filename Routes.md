@@ -4,13 +4,14 @@ Creating a basic dreamcatcher webservice requires two methods. The first method 
 
 ### Route Definition
 ---
-A route definition contains a method, path, and handler function. The **getRoutes** method will automatically create an array of route definitions for you based on the schema passed, but you can optionally add custom definitions to the array before the array is passed to the **run** method
+A route definition contains a method, path, version, and handler function. The **getRoutes** method will automatically create an array of route definitions for you based on the schema passed, but you can optionally add custom definitions to the array before the array is passed to the **run** method
 
 ##### Example
 ```js
 var routeDef = {
-  method: "GET",
-  path: "/survivors/:id",
+  method: 'GET',
+  path: '/survivors/:id',
+  version: '0.1.0',
   handler: function(req, res, next) {
     ...
     next();
