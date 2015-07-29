@@ -3,6 +3,7 @@
 * **07/28/2015**
   * Added handler override for each method
   * Added service path option
+  * Added a pluralize override on each model so that if you create an endpoint that is not a resource you can remove the appended s from the path while still pluralizing your resources
 * **07/28/2015**
   * Added pagination support using bookshelf-pagemaker
   * Added API versioning support via Accept-Version header as documented in restify.js
