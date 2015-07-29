@@ -7,6 +7,7 @@ In order to serve the route list, it must be passed into the **run** method
 var routes = dream.getRoutes(schemas);
 
 // optionally add any custom routes to the route list
+...
 
 // run the server using the route list
 dream.run(routes);
