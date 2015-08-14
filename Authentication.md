@@ -1,10 +1,10 @@
-# Authentication
+# Authentication **UPDATED IN 0.1.3**
 ---
-Authentication is a requirement for most web services, and there are many ways to provide it. In order to provide granular control of your API's, dreamcatcher allows you to provide your own authentication functions and apply them to each method of each endpoint. Authentication functions can be as simple as a boolean value, or incredibly complex. The request object is passed as the only parameter to the authentication function. Authentication functions should return **true** if the request has been authenticated, **false** otherwise
+Authentication is a requirement for most web services, and there are many ways to provide it. In order to provide granular control of your API's, dreamcatcher allows you to provide your own authentication functions and apply them to each method of each endpoint. Authentication functions can be as simple as a boolean value, or incredibly complex. In general, the authentication function should take the standard (req, res, next) as its arguments and call next() if successful or send an error message and call end() if authentication fails
 
-A **basic authentication** function has been included and requires a table named "user" with fields named "username" and "password". The password field must have a hashed password using [password-hash](https://github.com/davidwood/node-password-hash). Basic authentication can be used by specifying *dream.auth.basic* in the auth parameter
+Authentication is chained before the operation handler so it is important that on successful authentication your function call next()
 
-A **whitelist authentication** function has also been included and requires a table named "whitelist" with a field named "ipAddress". Optionally the fields "route" and "method" can be added to allow selective access to resources. Whitelist authentication can be used by specifying *dream.auth.whitelist* in the auth parameter
+With this approach, you can use modules like passport.js to authenticate.
 
 
 <br>
@@ -52,33 +52,74 @@ var schema = {
 
 ##### Example of an authentication function
 ```js
-var basicAuth = function(req) {
+// Author: Branden Horiuchi <bhoriuchi@gmail.com>
+// Description: basic authentication example. this example assumes
+//              that there is a table in the model database named user
+//              that has a field named username and a field named password
+//              that has a password that has been hashed using password-hash
 
-  // check that all the basic properties exist and have valid values
-  if (req.hasOwnProperty('authorization') &&
-    req.authorization.hasOwnProperty('scheme') &&
-    req.authorization.scheme === 'Basic' &&
-    req.authorization.hasOwnProperty('basic') &&
-    req.authorization.basic.hasOwnProperty('username') &&
-    req.authorization.basic.hasOwnProperty('password') &&
-    req.authorization.basic.username !== null &&
-    req.authorization.basic.username !== '' &&
-    req.authorization.basic.password !== null &&
-    req.authorization.basic.password !== '') {
-			
-    var basic = req.authorization.basic;
+
+module.exports = function(config) {
+	
+
+	var passwordHash = config.passwordHash;
+	var knex         = config.knex;
+	var Promise      = config.promise;
+	var STATUS       = config.HttpStatus;
+
+	
+	// create a basic authentication function that will be called and its return
+	// value will be evaluated in which function to call
+	function basicAuth(req) {
+
 		
-    return knex('user').where('username', basic.username).then(function(results) {
-      if (results.length > 0 && results[0].hasOwnProperty('password')) {
-        return passwordHash.verify(basic.password, results[0].password);
-      }
-      return false;
-    });
-  }
-  else {
-    return new Promise(function(resolve) {
-      resolve(false);
-    });
-  }
+		// check that all the basic properties exist and have valid values
+		if (req.hasOwnProperty('authorization') &&
+				req.authorization.hasOwnProperty('scheme') &&
+				req.authorization.scheme === 'Basic' &&
+				req.authorization.hasOwnProperty('basic') &&
+				req.authorization.basic.hasOwnProperty('username') &&
+				req.authorization.basic.hasOwnProperty('password') &&
+				req.authorization.basic.username !== null &&
+				req.authorization.basic.username !== '' &&
+				req.authorization.basic.password !== null &&
+				req.authorization.basic.password !== '') {
+			
+			
+			var basic = req.authorization.basic;
+			
+			
+			return knex('user').where('username', basic.username).then(function(results) {
+				if (results.length > 0 && results[0].hasOwnProperty('password')) {
+
+					return passwordHash.verify(basic.password, results[0].password);
+				}
+				return false;
+			});
+		}
+		else {
+			
+			return new Promise(function(resolve) {
+				resolve(false);
+			});
+		}
+	}
+	
+	// return the function that will do the actual authentication and callback
+	return function(req, res, next) {
+		
+
+		// call the basic authentication function and evaluate its results
+		basicAuth(req).then(function(validated) {
+			
+			if (validated) {
+				next();
+			}
+			else {
+				res.send(STATUS.UNAUTHORIZED.code, STATUS.UNAUTHORIZED);
+				res.end();
+			}
+		});
+	};
 };
 ```
