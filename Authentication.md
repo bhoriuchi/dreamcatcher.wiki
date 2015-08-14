@@ -1,6 +1,6 @@
 # Authentication
 ---
-**Updated in version 0.1.3** to support passport.js
+**Updated in version 0.1.3 to support passport.js**
 
 Authentication is a requirement for most web services, and there are many ways to provide it. In order to provide granular control of your API's, dreamcatcher allows you to provide your own authentication functions and apply them to each method of each endpoint. Authentication functions can be as simple as a boolean value, or incredibly complex. In general, the authentication function should take the standard (req, res, next) as its arguments and call next() if successful or send an error message and call end() if authentication fails
 
