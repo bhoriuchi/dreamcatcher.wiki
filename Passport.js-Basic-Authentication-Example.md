@@ -32,10 +32,10 @@ var config = {
 
 // import dreamcatcher and your schema
 var dream     = require("dreamcatcher")(config);
-var schema    = require('./yourschema')(dream); // we pass in the dreamcatcher object here so 
-                                                // that when we inject passport into dreamcatcher
-                                                // we can call passport in the schema
-                                                // this will make sense in the schema section
+
+// we pass in the dreamcatcher object here so that when we inject passport into dreamcatcher
+// we can call passport in the schema. this will make sense in the schema section
+var schema    = require('./yourschema')(dream);
 
 // create a new basic strategy that will look in the database for the user and validate
 // the password supplied
@@ -57,4 +57,56 @@ var routes = dream.getRoutes(schema);
 // run the server
 dream.run(routes);
 
+```
+
+#### Step 2 ***schema***
+* now we can supply a passport.js authentication function in the rest definition of the model schema
+* notice that the auth function is dream.passport.authenticate('basic', {session: false}). since we injected passport into the dream catcher instance and passed the dreamcatcher instance to the schema, we can reference it from the schema
+```js
+// v0.1.0 survivor model
+
+module.exports = function (dream) {
+	
+	return {
+        sid: {
+            type: dream.schemer.constants.type.integer,
+            primary: true,
+            increments: true,
+            views: ['summary']
+        },
+        name: {
+            type: dream.schemer.constants.type.string,
+            size: 100,
+            views: ['summary']
+        },
+        groups: {
+            belongsToMany: 'group'
+        },
+        notes: {
+            type: dream.schemer.constants.type.string,
+            size: 200,
+            nullable: true,
+            defaultTo: 'default notes'
+        },
+        _rest: {
+            methods: {
+                HEAD: {
+                    auth: dream.passport.authenticate('basic', {session: false})
+                },
+                GET: {
+                    auth: dream.passport.authenticate('basic', {session: false})
+                },
+                POST: {
+                    auth: dream.passport.authenticate('basic', {session: false})
+                },
+                PUT: {
+                    auth: dream.passport.authenticate('basic', {session: false})
+                },
+                DELETE: {
+                    auth: dream.passport.authenticate('basic', {session: false})
+                }
+            }
+        }
+    };
+};
 ```
