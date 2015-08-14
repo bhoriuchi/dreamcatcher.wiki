@@ -7,6 +7,7 @@
 * [Versioning](https://github.com/bhoriuchi/dreamcatcher/wiki/Versioning)
 * [Get Routes](https://github.com/bhoriuchi/dreamcatcher/wiki/Routes)
   * [Authentication](https://github.com/bhoriuchi/dreamcatcher/wiki/Authentication)
+    * [Passport.js Basic Authentication Example](https://github.com/bhoriuchi/dreamcatcher/wiki/Passport.js-Basic-Authentication-Example)
   * [Custom Routes](https://github.com/bhoriuchi/dreamcatcher/wiki/Custom-Routes)
 * [Run Server](https://github.com/bhoriuchi/dreamcatcher/wiki/Run-Server)
 * [Pagination](https://github.com/bhoriuchi/dreamcatcher/wiki/Pagination)
