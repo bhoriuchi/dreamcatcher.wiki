@@ -1,4 +1,4 @@
-Editing Passport.js Basic Authentication Example
+Passport.js Basic Authentication Example
 ---
 Passport.js is a popular module for authentication. Support for passport.js style authentication has been built into dreamcatcher as of version **0.1.3**. The following guides you through implementing basic authentication and assumes you have a table in your database named user with the fields username and password. It also assumes that the password has been hashed using [password-hash](https://github.com/davidwood/node-password-hash)
 
