@@ -1,5 +1,8 @@
 # Change Log
 ***
+* **08/18/2015**
+  * support for passport.js authentication. see updated wiki
+  * support for query string params view, fields, search, maxDepth, and version
 * **07/28/2015**
   * Added handler override for each method
   * Added service path option
